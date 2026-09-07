@@ -47,4 +47,3 @@ the reconstructed design produces the expected signature:
 ```
 
 See the [`simulation`](../simulation/) folder for the current verification results.
-```
