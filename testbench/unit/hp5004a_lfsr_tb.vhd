@@ -79,15 +79,14 @@ begin
         end loop;
 
 
-        -- Verify expected signature
+       -- Verify expected signature
         wait for 1 ns;
 
-        assert lfsr_out = x"814A"
-            report "FAIL: Expected signature 814A"
-            severity error;
-
-        report "PASS: LFSR produced expected signature 814A"
-            severity note;
+        if lfsr_out = x"814A" then
+            report "PASS: LFSR produced expected signature 814A" severity note;
+        else
+            report "FAIL: Expected signature 814A" severity error;
+        end if;
 
 
         -- Verify clear operation
@@ -97,12 +96,11 @@ begin
         clear <= '0';
         wait for 1 ns;
 
-        assert lfsr_out = x"0000"
-            report "FAIL: LFSR did not clear correctly"
-            severity error;
-
-        report "PASS: LFSR cleared successfully"
-            severity note;
+        if lfsr_out = x"0000" then
+            report "PASS: LFSR cleared successfully" severity note;
+        else
+            report "FAIL: LFSR did not clear correctly" severity error;
+        end if;
 
         wait;
 
