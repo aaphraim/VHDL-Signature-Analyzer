@@ -35,24 +35,20 @@ begin
 		in3 <= "1000";
 		
 		-- Case 00
-		s1 <= '0';
-		s0 <= '0';
-		wait for period;  
+		s1 <= '0'; s0 <= '0'; wait for period;
+		assert outv = in0 report "FAIL: select 00" severity error;  
 		
 		-- Case 01
-		s1 <= '0';
-		s0 <= '1';
-		wait for period;
+		s1 <= '0'; s0 <= '1'; wait for period;
+		assert outv = in1 report "FAIL: select 01" severity error;
 		
 		-- Case 10
-		s1 <= '1';
-		s0 <= '0';
-		wait for period;
+		s1 <= '1'; s0 <= '0'; wait for period;
+		assert outv = in2 report "FAIL: select 10" severity error;
 		
 		-- Case 11
-		s1 <= '1';
-		s0 <= '1';
-		wait for period;  
+		s1 <= '1'; s0 <= '1'; wait for period;
+		assert outv = in3 report "FAIL: select 11" severity error;
 		
 		wait;
 	end process;
