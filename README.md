@@ -104,7 +104,7 @@ The testbench confirmed that:
 
 The complete `hp5004a` design was also simulated using an integration testbench.
 
-This test verifies the full measurement process, including:
+The waveform below demonstrates the full measurement process, including:
 
 - START and STOP detection
 - CLOCK edge detection
